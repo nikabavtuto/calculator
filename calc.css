@@ -1,0 +1,158 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Основной блок */
+.calc-container {
+  background: #1e1e2f;
+  padding: 20px;
+  border-radius: 18px;
+  width: 300px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* Экран */
+.input-field {
+  width: 100%;
+  height: 60px;
+  margin-bottom: 15px;
+  font-size: 26px;
+  text-align: right;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background: #0f0f1a;
+  color: #fff;
+}
+
+/* Сетка кнопок */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+/* Кнопки */
+button {
+  height: 50px;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* цифры */
+button[class^="btn-"]:not(.btn-plus):not(.btn-minus):not(.btn-mult):not(.btn-div):not(.btn-equal):not(.btn-clear) {
+  background: #2c2c44;
+  color: white;
+}
+
+/* операции */
+.btn-plus,
+.btn-minus,
+.btn-mult,
+.btn-div {
+  background: #ff9500;
+  color: white;
+}
+
+/* равно */
+.btn-equal {
+  background: #00c853;
+  color: white;
+}
+
+/* очистка */
+.btn-clear {
+  background: #ff3b30;
+  color: white;
+}
+
+/* ноль шире */
+.zero {
+  grid-column: span 2;
+}
+
+/* hover */
+button:hover {
+  transform: scale(1.07);
+  filter: brightness(1.2);
+}
+
+/* История */
+.history {
+  margin-top: 20px;
+  background: #0f0f1a;
+  padding: 10px;
+  border-radius: 10px;
+  max-height: 150px;
+  overflow-y: auto;
+  color: white;
+}
+
+.history h3 {
+  margin-bottom: 8px;
+  font-size: 16px;
+  text-align: center;
+  color: #aaa;
+}
+
+.history p {
+  font-size: 14px;
+  padding: 3px 0;
+  border-bottom: 1px solid #333;
+}
+
+/* Верх истории */
+.history-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.clear-history {
+  background: #ff3b30;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* АНИМАЦИЯ НАЖАТИЯ */
+button:active {
+  transform: scale(0.9);
+}
+
+/* эффект свечения */
+button {
+  position: relative;
+  overflow: hidden;
+}
+
+button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.25);
+  opacity: 0;
+  transition: 0.25s;
+}
+
+button:active::after {
+  opacity: 1;
+}
